@@ -1,0 +1,32 @@
+[package]
+name = "rockforge-quarry"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.87"
+license = "MPL-2.0"
+description = "RockForge: a rock is split out of its bed along joints, weathered, chipped and cracked, then meshed with levels of detail and a ground footprint for scatter"
+repository = "https://github.com/xirtus/tessera"
+
+[lib]
+name = "foreplay_quarry"
+
+[features]
+default = []
+# Path-traced pictures with wgpu: the `rockshot` program.
+render = ["dep:wgpu", "dep:bytemuck", "dep:pollster", "dep:image"]
+
+[[bin]]
+name = "rockshot"
+path = "src/bin/rockshot.rs"
+required-features = ["render"]
+
+[dependencies]
+bevy_math = { version = "0.20.1", default-features = false, features = ["std", "alloc"] }
+libm = "0.2.16"
+bytemuck = { version = "1.25.2", features = ["derive"], optional = true }
+wgpu = { version = "30.0.2", optional = true }
+pollster = { version = "1.0.1", optional = true }
+image = { version = "0.25.10", default-features = false, features = ["png"], optional = true }
+
+[dev-dependencies]
+naga = { version = "30.0.2", features = ["wgsl-in"] }

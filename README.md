@@ -4,7 +4,7 @@
 
 <p align="center"><img src="docs/media/forest.webp" alt="A camera rises from mushrooms in the moss until a whole forest clearing with boulders, ferns and fallen leaves is in view" width="100%"></p>
 
-<p align="center"><i>One million separate objects: every cushion of moss, every fallen leaf, every fern.<br>384 million triangles if you drew them all. Tessera draws about 8 million of them for the wide view, and picks which ones again for every frame.</i></p>
+<p align="center"><i>One million separate objects: every cushion of moss, every fallen leaf, every fern.<br>428 million triangles if you drew them all. Tessera draws about 9 million of them for the wide view, and picks which ones again for every frame.</i></p>
 
 ---
 
@@ -34,7 +34,8 @@ You hand it your meshes and a list of where they stand. The GPU throws away what
 | **Your materials** | Write one small WGSL function and decide how everything looks |
 | **Fits your engine** | Use the built-in light, or write into your own G-buffer and shadow maps |
 | **Shares its shadows** | Other renderers can draw into the same shadow map or read it, which is how the demo makes its light shafts |
-| **Lean** | 64 bytes per object. All 16 meshes of the forest fit in 22 MB |
+| **Lean** | 64 bytes per object. All 16 meshes of the forest fit in 39 MB, rocks included |
+| **Real rocks** | The boulders and pebbles come from [RockForge](quarry), which splits a block along its joints, then weathers, chips and cracks it. It is in this repository, and you can use it on its own |
 
 <p align="center"><img src="docs/media/forest.jpg" alt="The clearing at eye level: mossy boulders, ferns, mushrooms and autumn leaves in hazy sunlight" width="100%"></p>
 
@@ -48,7 +49,7 @@ cd tessera
 cargo run --release --features demo
 ```
 
-The picture and a small report land in `tessera-out/`. Things to play with:
+Growing the forest takes about half a minute, most of it for the rocks. The picture and a small report land in `tessera-out/`. Things to play with:
 
 ```sh
 # close to the moss (0) or the whole clearing (1)
@@ -90,15 +91,16 @@ flowchart LR
 
 ## Checked, not promised
 
-- **The GPU agrees with the CPU.** The rule that picks each object's detail also exists as plain Rust code. The demo compares the two on every frame it renders. Over the 60 frames of the flight above, 58 matched exactly. In the other two, rounding put objects that sat right on a limit one detail level over, never more than one per level.
+- **The GPU agrees with the CPU.** The rule that picks each object's detail also exists as plain Rust code. The demo compares the two on every frame it renders. Over the 60 frames of the flight above, 59 matched exactly. In the other one, rounding put a single object that sat right on a limit one detail level over.
 - **Nothing grows out of a rock.** A test checks where every fern, sorrel and grass plant stands in a 60,000-object forest, against the actual triangles of the boulders.
 - **Shadows are where they belong.** A test puts a roof over a floor and checks that the floor goes dark under it and nowhere else.
 
-**Speed so far:** the wide view above, at 1280 × 720 with four samples per pixel, shadows and all the finishing effects, takes about 6 seconds on a 4-core cloud processor *with no graphics card at all*, where the CPU does the GPU's job. Numbers from real graphics cards will appear here once we have measured them.
+**Speed so far:** the wide view above, at 1280 × 720 with four samples per pixel, shadows and all the finishing effects, takes about 7 seconds on a 4-core cloud processor *with no graphics card at all*, where the CPU does the GPU's job. Numbers from real graphics cards will appear here once we have measured them.
 
 ## Good to know
 
 - You bring the detail levels for each mesh. Tessera picks between them, it does not make them yet.
+- A material can tilt the surface for detail finer than the mesh, by setting `scatter_normal`.
 - Objects switch between detail levels in one step, without a fade.
 - Objects hidden behind other objects are still drawn.
 - This is version 0.1, and names may still change.
