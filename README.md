@@ -4,7 +4,7 @@
 
 <p align="center"><img src="docs/media/forest.webp" alt="A camera rises from mushrooms in the moss until a whole forest clearing with boulders, ferns and fallen leaves is in view" width="100%"></p>
 
-<p align="center"><i>One million separate objects: every cushion of moss, every fallen leaf, every fern.<br>428 million triangles if you drew them all. Tessera draws about 9 million of them for the wide view, and picks which ones again for every frame.</i></p>
+<p align="center"><i>One million separate objects: every cushion of moss, every fallen leaf, every fern.<br>439 million triangles if you drew them all. Tessera draws about 9 million of them for the wide view, and picks which ones again for every frame.</i></p>
 
 ---
 
@@ -34,18 +34,18 @@ You hand it your meshes and a list of where they stand. The GPU throws away what
 | **Your materials** | Write one small WGSL function and decide how everything looks |
 | **Fits your engine** | Use the built-in light, or write into your own G-buffer and shadow maps |
 | **Shares its shadows** | Other renderers can draw into the same shadow map or read it, which is how the demo makes its light shafts |
-| **Lean** | 64 bytes per object. All 16 meshes of the forest fit in 39 MB, rocks included |
+| **Lean** | 64 bytes per object. All 16 meshes of the forest fit in 45 MB, rocks included |
 | **Real rocks** | The boulders and pebbles come from [RockForge](quarry), which splits a block along its joints, then weathers, chips and cracks it. It is in this repository, and you can use it on its own |
 
 <p align="center"><img src="docs/media/forest.jpg" alt="The clearing at eye level: mossy boulders, ferns, mushrooms and autumn leaves in hazy sunlight" width="100%"></p>
 
 ## Walk through it, dig in it
 
-<p align="center"><img src="docs/media/visit.webp" alt="Boot prints appear one after another in a bed of clover, then a hole opens at the end of the trail and a heap of soil grows beside it" width="100%"></p>
+<p align="center"><img src="docs/media/visit.webp" alt="A path is trodden through a bed of clover, then a hole opens at its end and a heap of soil grows beside it" width="100%"></p>
 
-Tell Tessera what happened to the ground, and everything standing on it answers. A boot leaves its own shape in clover, ferns and fallen leaves, because every leaf bends to the ground right below it. Where you dig, the plants are gone and their neighbours lean over the edge. Where you pile up soil, they disappear under it.
+Tell Tessera what happened to the ground, and everything standing on it answers. Clover lies flat where feet have been, stem by stem, each at its full length. Where you dig, the plants are gone and their neighbours lean over the edge. Where you pile up soil, they disappear under it.
 
-It costs next to nothing to say so. You keep a small map of the ground, and only the tiles that changed travel to the GPU. In the film above a boot print costs 49 to 98 KB, a moment of digging 246 KB, and standing still nothing at all. **Not one of the million objects is sent again.**
+It costs next to nothing to say so. You keep a small map of the ground, and only the tiles that changed travel to the GPU. In the film above a step costs 49 to 197 KB, a moment of digging 246 KB, and standing still nothing at all. **Not one of the million objects is sent again.**
 
 ```rust
 let mut map = GroundMap::new([448, 448], 0.01, [-2.24, -1.9]);          // 1 cm per cell
@@ -77,8 +77,8 @@ cargo run --release --features demo -- --at 0.2
 cargo run --release --features demo -- --view detail
 cargo run --release --features demo -- --view objects
 
-# leave boot prints and dig a hole
-cargo run --release --features demo -- --visit 8 --look -0.72,0.78,1.72,-0.95,0.0,0.62
+# tread a path and dig a hole
+cargo run --release --features demo -- --visit 8 --look -0.70,0.95,1.62,-0.92,0.0,0.72
 
 # the whole flight, as numbered pictures
 cargo run --release --features demo -- --frames 60
@@ -114,7 +114,7 @@ flowchart LR
 
 - **The GPU agrees with the CPU.** The rule that picks each object's detail also exists as plain Rust code. The demo compares the two on every frame it renders. Over the 60 frames of the flight above, 59 matched exactly. In the other one, rounding put a single object that sat right on a limit one detail level over. The 34 frames of the walk matched exactly.
 - **Nothing grows out of a rock.** A test checks where every fern, sorrel and grass plant stands in a 60,000-object forest, against the actual triangles of the boulders.
-- **A boot flattens what is under the boot.** One test tramples half a fence and checks that this half lies flat and the other still stands. Another digs, tramples and heaps in a 60,000-object forest and holds the GPU's choice of what is left against the CPU's.
+- **A boot flattens what is under the boot, and stretches nothing.** One test tramples half a fence and checks that this half lies flat and the other still stands, then digs under it and checks that those boards are gone. Another digs, tramples and heaps in a 60,000-object forest and holds the GPU's choice of what is left against the CPU's.
 - **Shadows are where they belong.** A test puts a roof over a floor and checks that the floor goes dark under it and nowhere else.
 
 **Speed so far:** the wide view above, at 1280 × 720 with four samples per pixel, shadows and all the finishing effects, takes about 7 seconds on a 4-core cloud processor *with no graphics card at all*, where the CPU does the GPU's job. Numbers from real graphics cards will appear here once we have measured them.
