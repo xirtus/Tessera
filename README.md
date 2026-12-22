@@ -57,6 +57,17 @@ forest.update_ground(&queue, &map);                                     // only 
 
 The map is a [small crate of its own](ground), so your soil, rain or footstep code can write it and your terrain shader can read it too.
 
+## Feel the wind
+
+<p align="center"><img src="docs/media/wind.webp" alt="Gusts pass through clover, grass and ferns between mossy boulders, while a trodden path lies still" width="100%"></p>
+
+Gusts travel across the clearing, and you can watch each one arrive. Every stem bends from its own root and keeps its length, the shadows sway along, and what has been trodden down stays down. Say how each mesh moves once, then give the wind every frame. That is 16 bytes, for however many plants there are.
+
+```rust
+forest.set_sway(&queue, &how_each_mesh_sways)?;                         // grass bends, leaves tremble, stones do nothing
+forest.set_wind(Wind { velocity: [3.6, -2.7], time, gusts: 0.9 });      // each frame, in metres per second
+```
+
 ## Try it
 
 You need [Rust](https://rustup.rs) and nothing else. The whole forest is grown by code, so there are no asset files to download. wgpu supports Metal, Vulkan and DirectX 12. So far we have tested Tessera on Vulkan.
@@ -79,6 +90,9 @@ cargo run --release --features demo -- --view objects
 
 # tread a path and dig a hole
 cargo run --release --features demo -- --visit 8 --look -0.70,0.95,1.62,-0.92,0.0,0.72
+
+# a gusty wind, 60 pictures of it
+cargo run --release --features demo -- --wind 4.5 --frames 60 --look -0.62,0.42,1.55,-0.85,0.05,0.62
 
 # the whole flight, as numbered pictures
 cargo run --release --features demo -- --frames 60
@@ -112,9 +126,10 @@ flowchart LR
 
 ## Checked, not promised
 
-- **The GPU agrees with the CPU.** The rule that picks each object's detail also exists as plain Rust code. The demo compares the two on every frame it renders. Over the 60 frames of the flight above, 59 matched exactly. In the other one, rounding put a single object that sat right on a limit one detail level over. The 34 frames of the walk matched exactly.
+- **The GPU agrees with the CPU.** The rule that picks each object's detail also exists as plain Rust code. The demo compares the two on every frame it renders. Over the 60 frames of the flight above, 59 matched exactly. In the other one, rounding put a single object that sat right on a limit one detail level over. The 34 frames of the walk and the 60 frames of wind matched exactly.
 - **Nothing grows out of a rock.** A test checks where every fern, sorrel and grass plant stands in a 60,000-object forest, against the actual triangles of the boulders.
 - **A boot flattens what is under the boot, and stretches nothing.** One test tramples half a fence and checks that this half lies flat and the other still stands, then digs under it and checks that those boards are gone. Another digs, tramples and heaps in a 60,000-object forest and holds the GPU's choice of what is left against the CPU's.
+- **The wind bends, it does not uproot.** A test blows on a fence and checks that its top leans downwind while its foot stays put, and that a trodden one does not move at all.
 - **Shadows are where they belong.** A test puts a roof over a floor and checks that the floor goes dark under it and nowhere else.
 
 **Speed so far:** the wide view above, at 1280 × 720 with four samples per pixel, shadows and all the finishing effects, takes about 7 seconds on a 4-core cloud processor *with no graphics card at all*, where the CPU does the GPU's job. Numbers from real graphics cards will appear here once we have measured them.
