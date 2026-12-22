@@ -518,7 +518,7 @@ dependencies = [
 [[package]]
 name = "iguazu"
 version = "0.1.0"
-source = "git+https://github.com/xirtus/iguazu#1f40ef0a02878e23ffd8f7d877ea317c163b292f"
+source = "git+https://github.com/xirtus/iguazu#c1aa2a0ed10f384993ecb8bce6e535810a712009"
 dependencies = [
  "bytemuck",
  "pollster",
