@@ -39,6 +39,24 @@ You hand it your meshes and a list of where they stand. The GPU throws away what
 
 <p align="center"><img src="docs/media/forest.jpg" alt="The clearing at eye level: mossy boulders, ferns, mushrooms and autumn leaves in hazy sunlight" width="100%"></p>
 
+## Walk through it, dig in it
+
+<p align="center"><img src="docs/media/visit.webp" alt="Boot prints appear one after another in a bed of clover, then a hole opens at the end of the trail and a heap of soil grows beside it" width="100%"></p>
+
+Tell Tessera what happened to the ground, and everything standing on it answers. A boot leaves its own shape in clover, ferns and fallen leaves, because every leaf bends to the ground right below it. Where you dig, the plants are gone and their neighbours lean over the edge. Where you pile up soil, they disappear under it.
+
+It costs next to nothing to say so. You keep a small map of the ground, and only the tiles that changed travel to the GPU. In the film above a boot print costs 49 to 98 KB, a moment of digging 246 KB, and standing still nothing at all. **Not one of the million objects is sent again.**
+
+```rust
+let mut map = GroundMap::new([448, 448], 0.01, [-2.24, -1.9]);          // 1 cm per cell
+forest.set_ground(&device, &queue, &map, &how_each_mesh_answers)?;      // floor, plants, leaves, stones
+
+map.update(|cell, ground| { /* lower it, wear it, heap soil on it */ });
+forest.update_ground(&queue, &map);                                     // only what changed
+```
+
+The map is a [small crate of its own](ground), so your soil, rain or footstep code can write it and your terrain shader can read it too.
+
 ## Try it
 
 You need [Rust](https://rustup.rs) and nothing else. The whole forest is grown by code, so there are no asset files to download. wgpu supports Metal, Vulkan and DirectX 12. So far we have tested Tessera on Vulkan.
@@ -58,6 +76,9 @@ cargo run --release --features demo -- --at 0.2
 # see the detail levels, or each object in its own colour
 cargo run --release --features demo -- --view detail
 cargo run --release --features demo -- --view objects
+
+# leave boot prints and dig a hole
+cargo run --release --features demo -- --visit 8 --look -0.72,0.78,1.72,-0.95,0.0,0.62
 
 # the whole flight, as numbered pictures
 cargo run --release --features demo -- --frames 60
@@ -91,8 +112,9 @@ flowchart LR
 
 ## Checked, not promised
 
-- **The GPU agrees with the CPU.** The rule that picks each object's detail also exists as plain Rust code. The demo compares the two on every frame it renders. Over the 60 frames of the flight above, 59 matched exactly. In the other one, rounding put a single object that sat right on a limit one detail level over.
+- **The GPU agrees with the CPU.** The rule that picks each object's detail also exists as plain Rust code. The demo compares the two on every frame it renders. Over the 60 frames of the flight above, 59 matched exactly. In the other one, rounding put a single object that sat right on a limit one detail level over. The 34 frames of the walk matched exactly.
 - **Nothing grows out of a rock.** A test checks where every fern, sorrel and grass plant stands in a 60,000-object forest, against the actual triangles of the boulders.
+- **A boot flattens what is under the boot.** One test tramples half a fence and checks that this half lies flat and the other still stands. Another digs, tramples and heaps in a 60,000-object forest and holds the GPU's choice of what is left against the CPU's.
 - **Shadows are where they belong.** A test puts a roof over a floor and checks that the floor goes dark under it and nowhere else.
 
 **Speed so far:** the wide view above, at 1280 × 720 with four samples per pixel, shadows and all the finishing effects, takes about 7 seconds on a 4-core cloud processor *with no graphics card at all*, where the CPU does the GPU's job. Numbers from real graphics cards will appear here once we have measured them.
@@ -101,6 +123,7 @@ flowchart LR
 
 - You bring the detail levels for each mesh. Tessera picks between them, it does not make them yet.
 - A material can tilt the surface for detail finer than the mesh, by setting `scatter_normal`.
+- Trodden plants stay down until your map says otherwise. Growing back is up to you.
 - Objects switch between detail levels in one step, without a fade.
 - Objects hidden behind other objects are still drawn.
 - This is version 0.1, and names may still change.

@@ -1187,7 +1187,16 @@ dependencies = [
  "image",
  "pollster",
  "rockforge-quarry",
+ "tessera-ground",
  "wgpu",
+]
+
+[[package]]
+name = "tessera-ground"
+version = "0.1.0"
+dependencies = [
+ "bytemuck",
+ "naga",
 ]
 
 [[package]]

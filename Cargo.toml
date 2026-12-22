@@ -20,6 +20,7 @@ path = "src/bin/tessera_demo.rs"
 required-features = ["demo"]
 
 [dependencies]
+foreplay-ground = { package = "tessera-ground", version = "0.1.0", path = "ground" }
 wgpu = "30.0.2"
 bytemuck = { version = "1.25.2", features = ["derive"] }
 pollster = "1.0.1"
@@ -30,4 +31,4 @@ foreplay-quarry = { package = "rockforge-quarry", version = "0.1.0", path = "qua
 foreplay-quarry = { package = "rockforge-quarry", version = "0.1.0", path = "quarry" }
 
 [workspace]
-members = ["quarry"]
+members = ["ground", "quarry"]
