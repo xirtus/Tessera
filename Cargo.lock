@@ -516,6 +516,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "iguazu"
+version = "0.1.0"
+source = "git+https://github.com/xirtus/iguazu#1f40ef0a02878e23ffd8f7d877ea317c163b292f"
+dependencies = [
+ "bytemuck",
+ "pollster",
+ "wgpu",
+]
+
+[[package]]
 name = "image"
 version = "0.25.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1184,6 +1194,7 @@ name = "tessera"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
+ "iguazu",
  "image",
  "pollster",
  "rockforge-quarry",
