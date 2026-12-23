@@ -79,6 +79,16 @@ forest.set_wind(wind);
 
 The gusts are a few lines of shader code and the same rule in plain Rust. Let your trees, flags or falling leaves read them, and one gust moves everything it passes.
 
+## Walk on the rug
+
+<p align="center"><img src="docs/media/rug.jpg" alt="A red rug with small blue and gold diamonds. Two bare feet have pressed prints into its pile, and a hand has brushed one lighter stroke across it" width="100%"></p>
+
+The same meshes, map and shader make a rug. Every tuft here is geometry. Where a foot has been, each one leans over along the nap at its full length, and the print shows because the light falls on it differently, as it does at home. The pale stroke is pile brushed the other way.
+
+```sh
+cargo run --release --example rug -- rug.png
+```
+
 ## Try it
 
 You need [Rust](https://rustup.rs) and nothing else. The whole forest is grown by code, so there are no asset files to download. wgpu supports Metal, Vulkan and DirectX 12. So far we have tested Tessera on Vulkan.
