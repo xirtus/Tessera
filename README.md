@@ -158,6 +158,13 @@ flowchart LR
 
 **Speed so far:** the wide view above, at 1280 × 720 with four samples per pixel, shadows and all the finishing effects, takes about 7 seconds on a 4-core cloud processor *with no graphics card at all*, where the CPU does the GPU's job. Numbers from real graphics cards will appear here once we have measured them.
 
+## Newer in Foreplay
+
+In [Foreplay](https://github.com/xirtus/Foreplay)'s `crates/foreplay-tessera-scatter` (not yet copied back here):
+
+- **`ScatterRenderer::reshape` (`#442`):** updates a prototype LOD's vertices in place without re-uploading all instances.
+- **Isla island window (`#430`, `#439`, `#442`, `#448`, `#453`):** about 3,400 buildings and 20 landmarks across districts, with a drivable car, a breakable house, and up to 72 people and 28 cars from Eris's errands.
+
 ## Good to know
 
 - You bring the detail levels for each mesh. Tessera picks between them, it does not make them yet.
