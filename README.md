@@ -37,6 +37,7 @@ You hand it your meshes and a list of where they stand. The GPU throws away what
 | **Shares its shadows** | Other renderers can draw into the same shadow map or read it, which is how the demo makes its light shafts |
 | **Lean** | 64 bytes per object. All 16 meshes of the forest fit in 45 MB, rocks included |
 | **Real rocks** | The boulders and pebbles come from [RockForge](quarry), which splits a block along its joints, then weathers, chips and cracks it. It is in this repository, and you can use it on its own |
+| **Real earth** | The forest soil is [Matsynth](https://github.com/xirtus/Matsynth)'s: crumbs, clods and pebbles worked out from math, wherever the moss lets you see it. Dig, and it knows how deep you are |
 
 <p align="center"><img src="docs/media/forest.jpg" alt="The clearing at eye level: mossy boulders, ferns, mushrooms and autumn leaves in hazy sunlight" width="100%"></p>
 
