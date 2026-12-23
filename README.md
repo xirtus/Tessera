@@ -32,7 +32,8 @@ You hand it your meshes and a list of where they stand. The GPU throws away what
 | **Light through leaves** | Thin things glow when the sun is behind them |
 | **Wet things shine** | Each object carries its own wetness |
 | **Your materials** | Write one small WGSL function and decide how everything looks |
-| **Fits your engine** | Use the built-in light, or write into your own G-buffer and shadow maps |
+| **Fits your engine** | Use the built-in light, or write into your own G-buffer and shadow maps, or join a render pass you already have, with any sample count and reversed depth |
+| **Plants included** | Moss, ferns, clover, grass, fallen leaves, twigs and mushrooms are ready to plant (`tessera::undergrowth`), colours too. All of it is made by code, no asset files |
 | **Shares its shadows** | Other renderers can draw into the same shadow map or read it, which is how the demo makes its light shafts |
 | **Lean** | 64 bytes per object. All 16 meshes of the forest fit in 45 MB, rocks included |
 | **Real rocks** | The boulders and pebbles come from [RockForge](quarry), which splits a block along its joints, then weathers, chips and cracks it. It is in this repository, and you can use it on its own |
