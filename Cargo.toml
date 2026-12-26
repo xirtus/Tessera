@@ -27,7 +27,7 @@ pollster = "1.0.1"
 image = { version = "0.25.10", default-features = false, features = ["png"], optional = true }
 foreplay-quarry = { package = "rockforge-quarry", version = "0.1.0", path = "quarry", optional = true }
 iguazu = { git = "https://github.com/xirtus/iguazu", optional = true }
-matsynth = { git = "https://github.com/xirtus/Matsynth", rev = "944192b", optional = true }
+matsynth = { git = "https://github.com/xirtus/mapsynth", rev = "944192b", optional = true }
 
 [dev-dependencies]
 image = { version = "0.25.10", default-features = false, features = ["png"] }

@@ -654,7 +654,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 [[package]]
 name = "matsynth"
 version = "0.1.0"
-source = "git+https://github.com/xirtus/Matsynth?rev=944192b#944192bc5daa64f547e42cdb1b13f0c58b45bd69"
+source = "git+https://github.com/xirtus/mapsynth?rev=944192b#944192bc5daa64f547e42cdb1b13f0c58b45bd69"
 dependencies = [
  "image",
 ]
